@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Le Boudoir du Linge Agadir | Concept Store</title>
+  <meta name="description" content="Le Boudoir du Linge Agadir - Linge de maison raffiné, prêt-à-porter élégant, accessoires & idées cadeaux à Rue des Orangers, Agadir." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --surface: #ffffff;
+      --cream: #f2ece1;
+      --noir: #1c1917;
+      --noir-soft: #292524;
+      --gold: #a87e3c;
+      --gold-light: #d6b174;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e0d4;
+      --wa: #16a34a;
+      --radius: 16px;
+      --shadow: 0 8px 26px rgba(28, 25, 23, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding-bottom: 84px;
+      overflow-x: hidden;
+    }
+    html[dir="rtl"] body {
+      font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+    }
+
+    /* Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand h1 {
+      font-family: 'Cormorant Garamond', 'Cairo', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--noir);
+      line-height: 1.15;
+    }
+    .brand p {
+      font-size: 0.72rem;
+      color: var(--gold);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .lang-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .lang-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.72rem;
+      padding: 5px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: var(--noir);
+      color: #fff;
+      border-color: var(--noir);
+    }
+    .qr-btn {
+      background: var(--gold);
+      color: #fff;
+      padding: 5px 9px;
+      border-radius: 8px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(155deg, var(--noir) 0%, var(--noir-soft) 65%, #3d3126 100%);
+      color: #fff;
+      padding: 30px 16px 34px;
+      text-align: center;
+      border-bottom: 3px solid var(--gold);
+    }
+    .hero-inner { max-width: 760px; margin: 0 auto; }
+    .pill-badge {
+      display: inline-block;
+      border: 1px solid rgba(214, 177, 116, 0.55);
+      background: rgba(168, 126, 60, 0.16);
+      color: var(--gold-light);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.05em;
+    }
+    .hero h2 {
+      font-family: 'Cormorant Garamond', 'Cairo', serif;
+      font-size: clamp(1.7rem, 5vw, 2.4rem);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      font-size: 0.92rem;
+      color: #e7e0d4;
+      max-width: 580px;
+      margin: 0 auto 12px;
+    }
+    .hours-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #faf7f2;
+      margin-bottom: 18px;
+    }
+    .hero-btns {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+    }
+    .btn-gold { background: var(--gold); color: #fff; }
+    .btn-glass {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.25);
+    }
+
+    /* Container */
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 20px 14px;
+    }
+    .sec-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .sec-head h3 {
+      font-family: 'Cormorant Garamond', 'Cairo', serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--noir);
+    }
+    .sec-tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--gold);
+      background: var(--cream);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    /* Collections Grid (4 Photos) */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    @media (min-width: 680px) {
+      .grid-4 { grid-template-columns: repeat(4, 1fr); }
+    }
+    .item-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      box-shadow: var(--shadow);
+    }
+    .item-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .item-card:hover img { transform: scale(1.04); }
+    .item-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      background: linear-gradient(transparent, rgba(28, 25, 23, 0.86));
+      color: #fff;
+      padding: 20px 10px 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    /* Univers & Brands Card */
+    .univers-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+    .tags-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .tag-pill {
+      background: var(--cream);
+      color: var(--noir);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* Social & Location Card */
+    .info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .gps-box {
+      background: linear-gradient(135deg, #faf7f2 0%, #f2ece1 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 15px;
+      text-align: center;
+      margin-bottom: 12px;
+    }
+    .addr-pill {
+      display: inline-block;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin: 6px 0 12px;
+    }
+    .btn-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .btn-noir { background: var(--noir); color: #fff; }
+    .btn-insta { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); color: #fff; }
+    .btn-fb { background: #1877f2; color: #fff; }
+
+    /* Footer */
+    .agency-footer {
+      text-align: center;
+      padding: 14px 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+    .agency-footer a { color: var(--gold); text-decoration: none; font-weight: 800; }
+
+    /* Bottom Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      inset-inline: 0;
+      z-index: 95;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+    .bottom-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.25fr;
+      gap: 8px;
+    }
+    .bar-btn {
+      padding: 10px 8px;
+      border-radius: 11px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-align: center;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+    .bar-gps { background: var(--cream); color: var(--noir); }
+    .bar-call { background: var(--noir); color: #fff; }
+    .bar-wa { background: var(--wa); color: #fff; }
+
+    /* Lightbox */
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(20, 17, 15, 0.93);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal img {
+      max-width: 100%;
+      max-height: 85vh;
+      border-radius: 12px;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      inset-inline-end: 16px;
+      background: #fff;
+      color: var(--noir);
+      border: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* QR Mode (?card=1) */
+    body.card-mode {
+      padding: 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      background: var(--noir);
+    }
+    body.card-mode .main-app { display: none; }
+    .qr-card-view {
+      display: none;
+      background: #fff;
+      max-width: 400px;
+      width: 100%;
+      border-radius: 22px;
+      padding: 24px 20px;
+      text-align: center;
+      border: 3px solid var(--gold);
+    }
+    body.card-mode .qr-card-view { display: block; }
+    .qr-box {
+      background: var(--bg);
+      padding: 14px;
+      border-radius: 16px;
+      display: inline-block;
+      margin: 14px 0;
+      border: 1px solid var(--border);
+    }
+    .qr-box img { width: 200px; height: 200px; display: block; }
+    @media print {
+      body.card-mode { background: #fff; padding: 0; }
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="main-app">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <h1>Le Boudoir du Linge</h1>
+          <p data-i18n="brandSub">CONCEPT STORE • AGADIR</p>
+        </div>
+        <div class="lang-group">
+          <button class="lang-btn active" data-lang="fr">FR</button>
+          <button class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="ar">AR</button>
+          <button class="lang-btn" data-lang="de">DE</button>
+          <button class="lang-btn" data-lang="es">ES</button>
+          <a href="?card=1" class="qr-btn">QR 📲</a>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-inner">
+        <span class="pill-badge" data-i18n="heroBadge">CONCEPT STORE • AGADIR</span>
+        <h2>Le Boudoir du Linge</h2>
+        <p data-i18n="heroDesc">Linge de maison raffiné, prêt-à-porter élégant, accessoires & idées cadeaux à Agadir.</p>
+        <div class="hours-chip">🕒 <span data-i18n="hours">Ouvert : 10h00 - 12h30 | 16h00 - 19h00</span></div>
+        <div class="hero-btns">
+          <a href="https://wa.me/212661286322?text=Bonjour%20Le%20Boudoir%20du%20Linge%20Agadir%2C%20je%20souhaite%20avoir%20des%20informations%20sur%20vos%20collections." target="_blank" rel="noopener" class="btn btn-gold" data-i18n="btnWaHero">💬 Contacter sur WhatsApp</a>
+          <button type="button" id="saveVcardTop" class="btn btn-glass" data-i18n="btnSave">👤 Enregistrer Contact</button>
+        </div>
+      </div>
+    </section>
+
+    <main class="container">
+      <div class="sec-head">
+        <h3 data-i18n="secSelection">Sélection du Moment</h3>
+        <span class="sec-tag" data-i18n="secTag">Particuliers & Pros</span>
+      </div>
+      <div class="grid-4" id="galleryGrid"></div>
+
+      <section class="univers-box">
+        <h3 style="font-family:'Cormorant Garamond','Cairo',serif;font-size:1.3rem;" data-i18n="secUnivers">Notre Univers & Collections</h3>
+        <div class="tags-wrap" id="universTags"></div>
+      </section>
+
+      <section class="info-card">
+        <h3 style="font-family:'Cormorant Garamond','Cairo',serif;font-size:1.3rem;margin-bottom:10px;" data-i18n="secVisit">Nous Rendre Visite & Réseaux</h3>
+        <div class="gps-box">
+          <div style="font-weight:800;color:var(--noir);">Le Boudoir du Linge • Agadir</div>
+          <div class="addr-pill">📍 Rue des Orangers, Agadir</div>
+          <div class="btn-grid">
+            <a href="https://maps.app.goo.gl/96z93avVwtoKgnXSA" target="_blank" rel="noopener" class="btn btn-gold" data-i18n="btnGps">📍 Localisation GPS</a>
+            <button type="button" id="saveVcardBottom" class="btn btn-noir" data-i18n="btnSave2">👤 Enregistrer Contact</button>
+            <a href="https://www.instagram.com/leboudoirdulingeagadir" target="_blank" rel="noopener" class="btn btn-insta">📸 Instagram</a>
+            <a href="https://www.facebook.com/share/1GT7FtgjC7/" target="_blank" rel="noopener" class="btn btn-fb">📘 Facebook</a>
+          </div>
+        </div>
+      </section>
+
+      <footer class="agency-footer">
+        <div><strong>Le Boudoir du Linge</strong> • Rue des Orangers, Agadir</div>
+        <div style="margin-top:4px;">
+          TiqaPro Digital • المعقول ديجيتال | <a href="https://tiqapro.com" target="_blank" rel="noopener">tiqapro.com</a> | +212 600 044 893
+        </div>
+      </footer>
+    </main>
+
+    <nav class="bottom-bar">
+      <div class="bottom-inner">
+        <a href="https://maps.app.goo.gl/96z93avVwtoKgnXSA" target="_blank" rel="noopener" class="bar-btn bar-gps">📍 <span data-i18n="barGps">GPS</span></a>
+        <a href="tel:+212661286322" class="bar-btn bar-call">📞 <span data-i18n="barCall">Appeler</span></a>
+        <a href="https://wa.me/212661286322?text=Bonjour%20Le%20Boudoir%20du%20Linge%20Agadir" target="_blank" rel="noopener" class="bar-btn bar-wa">💬 <span data-i18n="barWa">WhatsApp</span></a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="qr-card-view">
+    <span class="pill-badge" style="color:var(--gold);border-color:var(--gold);">CONCEPT STORE • AGADIR</span>
+    <h2 style="font-family:'Cormorant Garamond',serif;color:var(--noir);font-size:1.75rem;font-weight:700;margin-top:6px;">Le Boudoir du Linge</h2>
+    <p style="color:var(--muted);font-size:0.84rem;">Rue des Orangers, Agadir • 10h00-12h30 | 16h00-19h00</p>
+    <div class="qr-box">
+      <img id="qrImage" alt="QR Le Boudoir du Linge" />
+    </div>
+    <p style="font-weight:800;color:var(--noir);font-size:0.95rem;">+212 661-286322</p>
+    <p style="font-size:0.78rem;color:var(--muted);margin-top:2px;">SCANNEZ AVEC VOTRE TÉLÉPHONE</p>
+    <div class="no-print" style="display:flex;flex-direction:column;gap:8px;margin-top:14px;">
+      <button type="button" onclick="window.print()" class="btn btn-gold">🖨️ Imprimer / PDF</button>
+      <a href="?" class="btn btn-noir">← Retour à la boutique</a>
+    </div>
+    <div style="margin-top:14px;font-size:0.72rem;color:var(--muted);border-top:1px solid var(--border);padding-top:10px;">
+      TiqaPro Digital • المعقول ديجيتال | tiqapro.com
+    </div>
+  </div>
+
+  <div class="modal" id="lightbox" onclick="closeLightbox(event)">
+    <button class="modal-close" type="button" onclick="closeLightbox(event)">✕</button>
+    <img id="lightboxImg" src="" alt="Zoom" />
+  </div>
+
+  <script>
+    const CONFIG = {
+      phone: "212661286322",
+      images: ["1.jpeg", "2.jpeg", "3.jpeg", "4.jpeg"],
+      univers: {
+        fr: ["Linge de maison raffiné", "Mode pour femme & Prêt-à-porter", "Accessoires & Bijoux", "Idées cadeaux", "Particuliers & Professionnels", "Revendeur @heritage.berbere & @caidalofficiel"],
+        en: ["Refined Home Linen", "Women's Fashion & Ready-to-Wear", "Accessories & Jewelry", "Gift Ideas", "Individuals & Professionals", "Reseller @heritage.berbere & @caidalofficiel"],
+        ar: ["أفرشة منزلية راقية", "أزياء نسائية أنيقة", "إكسسوارات ومجوهرات", "أفكار هدايا مميزة", "للأفراد والمهنيين", "موزع معتمد @heritage.berbere & @caidalofficiel"],
+        de: ["Edle Heimtextilien", "Damenmode & Prêt-à-porter", "Accessoires & Schmuck", "Geschenkideen", "Privatkunden & Gewerbe", "Händler @heritage.berbere & @caidalofficiel"],
+        es: ["Ropa de hogar refinada", "Moda mujer y Prêt-à-porter", "Accesorios y Joyería", "Ideas de regalo", "Particulares y Profesionales", "Distribuidor @heritage.berbere & @caidalofficiel"]
+      }
+    };
+
+    const I18N = {
+      fr: {
+        dir: "ltr",
+        brandSub: "CONCEPT STORE • AGADIR",
+        heroBadge: "CONCEPT STORE • AGADIR",
+        heroDesc: "Linge de maison raffiné, prêt-à-porter élégant, accessoires & idées cadeaux à Agadir.",
+        hours: "Ouvert : 10h00 - 12h30 | 16h00 - 19h00",
+        btnWaHero: "💬 Contacter sur WhatsApp",
+        btnSave: "👤 Enregistrer Contact",
+        secSelection: "Sélection du Moment",
+        secTag: "Particuliers & Pros",
+        secUnivers: "Notre Univers & Collections",
+        secVisit: "Nous Rendre Visite & Réseaux",
+        btnGps: "📍 Localisation GPS",
+        btnSave2: "👤 Enregistrer Contact",
+        barGps: "GPS",
+        barCall: "Appeler",
+        barWa: "WhatsApp",
+        itemLabel: "Collection",
+        zoom: "Agrandir"
+      },
+      en: {
+        dir: "ltr",
+        brandSub: "CONCEPT STORE • AGADIR",
+        heroBadge: "CONCEPT STORE • AGADIR",
+        heroDesc: "Refined home linen, elegant ready-to-wear, accessories & gift ideas in Agadir.",
+        hours: "Open: 10:00 AM - 12:30 PM | 4:00 PM - 7:00 PM",
+        btnWaHero: "💬 Contact on WhatsApp",
+        btnSave: "👤 Save Contact",
+        secSelection: "Current Selection",
+        secTag: "Individuals & Pros",
+        secUnivers: "Our Universe & Collections",
+        secVisit: "Visit Us & Social Media",
+        btnGps: "📍 GPS Location",
+        btnSave2: "👤 Save Contact",
+        barGps: "GPS",
+        barCall: "Call",
+        barWa: "WhatsApp",
+        itemLabel: "Collection",
+        zoom: "Zoom"
+      },
+      ar: {
+        dir: "rtl",
+        brandSub: "متجر كونسيبت ستور • أكادير",
+        heroBadge: "كونسيبت ستور • أكادير",
+        heroDesc: "أفرشة منزلية راقية، أزياء أنيقة، إكسسوارات وأفكار هدايا مميزة في أكادير.",
+        hours: "مفتوح: 10:00 - 12:30 | 16:00 - 19:00",
+        btnWaHero: "💬 تواصل عبر واتساب",
+        btnSave: "👤 حفظ جهة الاتصال",
+        secSelection: "مختارات الموسم",
+        secTag: "للأفراد والمهنيين",
+        secUnivers: "عالمنا وتشكيلاتنا",
+        secVisit: "زوروا متجرنا وتابعونا",
+        btnGps: "📍 الموقع GPS",
+        btnSave2: "👤 حفظ الرقم",
+        barGps: "الموقع",
+        barCall: "اتصال",
+        barWa: "واتساب",
+        itemLabel: "تشكيلة",
+        zoom: "تكبير"
+      },
+      de: {
+        dir: "ltr",
+        brandSub: "CONCEPT STORE • AGADIR",
+        heroBadge: "CONCEPT STORE • AGADIR",
+        heroDesc: "Edle Heimtextilien, elegante Mode, Accessoires & Geschenkideen in Agadir.",
+        hours: "Geöffnet: 10:00 - 12:30 | 16:00 - 19:00",
+        btnWaHero: "💬 Per WhatsApp kontaktieren",
+        btnSave: "👤 Kontakt speichern",
+        secSelection: "Aktuelle Auswahl",
+        secTag: "Privat & Gewerbe",
+        secUnivers: "Unsere Welt & Kollektionen",
+        secVisit: "Besuchen Sie uns",
+        btnGps: "📍 GPS-Standort",
+        btnSave2: "👤 Kontakt speichern",
+        barGps: "GPS",
+        barCall: "Anrufen",
+        barWa: "WhatsApp",
+        itemLabel: "Kollektion",
+        zoom: "Vergrößern"
+      },
+      es: {
+        dir: "ltr",
+        brandSub: "CONCEPT STORE • AGADIR",
+        heroBadge: "CONCEPT STORE • AGADIR",
+        heroDesc: "Ropa de hogar refinada, moda elegante, accesorios e ideas de regalo en Agadir.",
+        hours: "Abierto: 10:00 - 12:30 | 16:00 - 19:00",
+        btnWaHero: "💬 Contactar por WhatsApp",
+        btnSave: "👤 Guardar Contacto",
+        secSelection: "Selección del Momento",
+        secTag: "Particulares y Pros",
+        secUnivers: "Nuestro Universo y Colecciones",
+        secVisit: "Visítanos y Redes",
+        btnGps: "📍 Ubicación GPS",
+        btnSave2: "👤 Guardar Contacto",
+        barGps: "GPS",
+        barCall: "Llamar",
+        barWa: "WhatsApp",
+        itemLabel: "Colección",
+        zoom: "Ampliar"
+      }
+    };
+
+    let lang = "fr";
+
+    function render() {
+      const t = I18N[lang];
+      document.documentElement.lang = lang;
+      document.documentElement.dir = t.dir;
+
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.getAttribute("data-i18n");
+        if (t[k]) el.textContent = t[k];
+      });
+
+      document.getElementById("galleryGrid").innerHTML = CONFIG.images.map((img, i) => `
+        <div class="item-card" onclick="openLightbox('${img}')">
+          <img src="${img}" alt="Selection ${i + 1}" loading="eager" />
+          <div class="item-overlay">
+            <span>${t.itemLabel} #${i + 1}</span>
+            <span>🔍 ${t.zoom}</span>
+          </div>
+        </div>
+      `).join("");
+
+      document.getElementById("universTags").innerHTML = CONFIG.univers[lang].map(tag => `
+        <span class="tag-pill">${tag}</span>
+      `).join("");
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".lang-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        lang = btn.getAttribute("data-lang");
+        render();
+      });
+    });
+
+    function saveVCard() {
+      const vcf = [
+        "BEGIN:VCARD",
+        "VERSION:3.0",
+        "N:Boudoir du Linge;Le;;;",
+        "FN:Le Boudoir du Linge Agadir",
+        "ORG:Le Boudoir du Linge Concept Store",
+        "TEL;TYPE=CELL,VOICE,WHATSAPP:+212661286322",
+        "URL:https://www.instagram.com/leboudoirdulingeagadir",
+        "ADR;TYPE=WORK:;;Rue des Orangers;Agadir;;;Morocco",
+        "END:VCARD"
+      ].join("\n");
+      const blob = new Blob([vcf], { type: "text/vcard;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "Le_Boudoir_du_Linge_Agadir.vcf";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    document.getElementById("saveVcardTop").addEventListener("click", saveVCard);
+    document.getElementById("saveVcardBottom").addEventListener("click", saveVCard);
+
+    function openLightbox(src) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightbox").classList.add("open");
+    }
+    function closeLightbox(e) {
+      if (e.target.id === "lightbox" || e.target.classList.contains("modal-close")) {
+        document.getElementById("lightbox").classList.remove("open");
+      }
+    }
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("card") === "1") {
+      document.body.classList.add("card-mode");
+      const url = window.location.origin + window.location.pathname;
+      document.getElementById("qrImage").src = "https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(url);
+    } else {
+      render();
+    }
+  </script>
+</body>
+</html>
